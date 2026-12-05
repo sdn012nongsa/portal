@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ganti Wali Kelas Massal</title>
+<style>
+:root{--bg:#f7f5f6;--sf:#ffffff;--tx:#241a1c;--mu:#6b5d60;--bd:#e0d6d8;--ac:#7a1c2e;--acx:#ffffff;--ok:#1d7549;--wn:#9a5b00;--er:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171213;--sf:#211a1c;--tx:#f1e9ea;--mu:#b3a3a6;--bd:#3a2e31;--ac:#e4909f;--acx:#2a0d14;--ok:#62d19d;--wn:#e8b660;--er:#ff8a80}}
+:root[data-theme="dark"]{--bg:#171213;--sf:#211a1c;--tx:#f1e9ea;--mu:#b3a3a6;--bd:#3a2e31;--ac:#e4909f;--acx:#2a0d14;--ok:#62d19d;--wn:#e8b660;--er:#ff8a80}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;color:var(--ac);letter-spacing:-.01em}
+.lead{margin:0 0 24px;color:var(--mu);max-width:62ch}
+section{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 12px}
+[hidden]{display:none!important}
+.drop{display:block;border:2px dashed var(--bd);border-radius:10px;padding:26px 14px;text-align:center;cursor:pointer;color:var(--mu)}
+.drop:hover,.drop.on,.drop:focus-within{border-color:var(--ac);color:var(--tx)}
+.drop b{color:var(--ac)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.info{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mu);margin:0 0 14px}
+.info b{color:var(--tx)}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 4px}
+select,input[type=text],input[type=number]{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 10px;min-height:42px}
+select:focus,input:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.all{padding:12px;border:1px solid var(--bd);border-radius:8px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:130px 1fr 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--bd);align-items:start}
+.kc b{display:block;font-size:17px}
+.kc span{color:var(--mu);font-size:13px}
+.cap{font-size:12px;color:var(--mu);margin-bottom:4px}
+.sig{text-align:center;border:1px solid var(--bd);border-radius:8px;padding:10px 6px;background:var(--bg);min-height:62px}
+.sn{font-weight:700;font-size:13px;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.si{font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums}
+.sig.skip{color:var(--mu);font-size:13px;display:flex;align-items:center;justify-content:center}
+.man{display:grid;grid-template-columns:1fr 130px;gap:8px;margin-top:8px}
+.man .w2{grid-column:1/-1}
+details{margin:12px 0 4px;color:var(--mu);font-size:14px}
+details label{margin-top:10px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;margin-top:10px}
+.chk input{margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{font:inherit;font-weight:600;border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer;border:1px solid var(--ac);background:var(--ac);color:var(--acx)}
+button.ghost{background:transparent;color:var(--ac)}
+button:disabled{opacity:.5;cursor:not-allowed}
+#msg{margin:12px 0 0;min-height:1.4em;font-size:14px}
+#msg.err{color:var(--er)}#msg.ok{color:var(--ok)}#msg.wn{color:var(--wn)}
+.res{display:grid;grid-template-columns:110px 1fr 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--bd);align-items:center}
+.note{font-size:12px;color:var(--wn);grid-column:2/-1}
+.foot{color:var(--mu);font-size:13px;margin-top:6px}
+@media(max-width:680px){.row,.res{grid-template-columns:1fr}.note{grid-column:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>Ganti wali kelas massal</h1>
+<p class="lead">Unggah PDF rapor, pilih wali kelas yang baru, lalu unduh atau cetak. Nama, NIP/NUPTK, dan garis bawahnya diganti langsung di PDF. Font, kertas, margin, dan bagian lain tidak diubah.</p>
+
+<section id="s1">
+<h2>1. Unggah PDF rapor</h2>
+<label class="drop" id="drop"><input type="file" id="file" accept="application/pdf,.pdf"><span><b>Pilih file PDF</b> atau seret ke sini</span></label>
+<p id="msg" role="status" aria-live="polite"></p>
+</section>
+
+<section id="s2" hidden>
+<h2>2. Pilih wali kelas baru</h2>
+<p class="info" id="info"></p>
+<div class="all"><label for="allSel">Pakai satu guru untuk semua kelas di file ini</label><select id="allSel"></select></div>
+<div id="rows"></div>
+<details><summary>Pengaturan</summary>
+<label for="ppk">Label nomor guru PPPK</label>
+<select id="ppk"><option value="NIP.">NIP. (sama seperti rapor asli)</option><option value="NI PPPK.">NI PPPK.</option></select>
+<label class="chk"><input type="checkbox" id="fit" checked><span>Kecilkan font otomatis jika nama terlalu panjang dan melewati batas kanan halaman</span></label>
+</details>
+<div class="btns"><button id="go">Terapkan perubahan</button></div>
+</section>
+
+<section id="s3" hidden>
+<h2>3. Hasil</h2>
+<div id="res"></div>
+<div class="btns"><button id="dl">Unduh PDF</button><button id="pr" class="ghost">Cetak</button></div>
+<p class="foot">Cetak membuka PDF di tab baru, lalu tekan Ctrl+P. Jika diblokir browser, unduh dulu lalu cetak dari file.</p>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+const T=[{"n":"Yasrizal, S.Pd.SD, M.Pd","k":"NIP","d":"197810022009031004"},{"n":"Rahmasari Nasution, S.Pd","k":"NIP","d":"196811232008012007"},{"n":"Siti Fatimah, S.Pd.SD, M.Pd","k":"NIP","d":"196906232003122010"},{"n":"Nurhayati, S.Pd","k":"NIP","d":"197102112010012002"},{"n":"Jeni Mature, S.Pd","k":"NIP","d":"197106272003122003"},{"n":"Kasmadi, S.Pd.I","k":"NIP","d":"198004102014041001"},{"n":"Ardiana Syatriyani, S.Pd.SD","k":"NIP","d":"198405212014062003"},{"n":"Nita Aryanti, S.Pd","k":"NIP","d":"199412212019032002"},{"n":"Rozanawati, S.Pd","k":"NI PPPK","d":"197707072022212003"},{"n":"Luluk Ilma'nunah, S.Pd.I","k":"NI PPPK","d":"197807162022212002"},{"n":"Ratna Puspita Sari, S.Pd","k":"NI PPPK","d":"199408082022212003"},{"n":"Zauri, S.Pd","k":"NI PPPK","d":"198606222022212004"},{"n":"Wisneti Wirus, S.Pd","k":"NI PPPK","d":"197805292022212006"},{"n":"Ani Nur Farida, S.Pd","k":"NI PPPK","d":"198401132022212021"},{"n":"Reslana, S.Pd","k":"NI PPPK","d":"199010072022212021"},{"n":"Ririn Juanita, S.Pd","k":"NI PPPK","d":"198808122023212018"},{"n":"Nila Febrianti, S.Pd.I","k":"NI PPPK","d":"199002012023212024"},{"n":"Kardina, S.Pd","k":"NI PPPK","d":"198807182023212016"},{"n":"Fedia Riani Sartina, S.Pd","k":"NI PPPK","d":"199310092023212029"},{"n":"Arifah Nurlaili, S.Pd","k":"NI PPPK","d":"197611232023212001"},{"n":"Dian Rianda Pramudita, S.Pd","k":"NI PPPK","d":"199303142023212025"},{"n":"Herman, S.Pd","k":"NI PPPK","d":"198302152023211012"},{"n":"Asparudin, S.Pd.I","k":"NI PPPK","d":"198706162023211008"},{"n":"Sanawati, S.Pd","k":"NI PPPK","d":"198301072025212014"},{"n":"Rahdania Pauzia, S.Pd","k":"NI PPPK","d":"199107152023212030"},{"n":"Syarifah Syafira Arifah Putri, S.Pd","k":"NI PPPK","d":"199411222025212033"},{"n":"Rizky Andrimas, S.Pd","k":"NI PPPK","d":"199503212025211076"},{"n":"Yuliasti, S.Pd","k":"NUPTK","d":"0845776677230062"},{"n":"Eko Firmansyah","k":"NUPTK","d":"4852778679130012"},{"n":"Abdul Wahab","k":"","d":""},{"n":"Syukra Riski Julivan","k":"","d":""}];
+const {PDFDocument,PDFName,PDFDict,PDFArray,PDFNumber,PDFStream,decodePDFRawStream}=PDFLib;
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let bytes=null,fname='',groups=[],out=null;
+
+/* ---------- label & teks ---------- */
+const lab=k=>k==='NUPTK'?'NUPTK.':k==='NI PPPK'?$('ppk').value:'NIP.';
+const idText=(k,d)=>lab(k)+'  '+(d||'-');
+const clean=t=>t.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/[^\x20-\x7e\xa0-\xff]/g,'?');
+function sig(name,id,cls){const d=el('div','sig'+(cls?' '+cls:''));if(name==null){d.textContent='Tidak diubah';d.className='sig skip';return d}d.append(el('div','sn',name),el('div','si',id));return d}
+function msg(t,c){const m=$('msg');m.textContent=t||'';m.className=c||''}
+
+/* ---------- baca & ubah isi halaman PDF ---------- */
+const bin2s=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return s};
+const s2bin=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
+const unesc=r=>r.slice(1,-1).replace(/\\([()\\])/g,'$1');
+const esc=t=>t.replace(/[\\()]/g,'\\$&');
+const OP=/\/(F\d+) ([\d.]+) Tf|q 0 g BT ([\d.-]+) ([\d.-]+) Td (\((?:\\.|[^\\)])*\)) Tj ET(?: ([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+) re f)? Q/g;
+function getS(pg){const c=pg.node.Contents();const parts=c instanceof PDFArray?Array.from({length:c.size()},(_,i)=>c.lookup(i,PDFStream)):[c];return parts.map(p=>bin2s(decodePDFRawStream(p).decode())).join('\n')}
+function parse(s){let f=null,z=10,ops=[],m;OP.lastIndex=0;
+ while((m=OP.exec(s))){if(m[1]){f=m[1];z=+m[2];continue}
+  ops.push({i:m.index,e:OP.lastIndex,x:+m[3],y:+m[4],t:unesc(m[5]),f,z,ul:m[6]?{y:m[7],w:+m[8],h:m[9]}:null})}
+ return ops}
+function inspect(s){const ops=parse(s),kl=ops.find(o=>o.t==='Kelas');
+ const same=f=>kl&&ops.find(o=>Math.abs(o.y-kl.y)<.5&&f(o));
+ const kelas=(same(o=>o.x>480)||{t:'?'}).t.trim();
+ const nameOp=ops.filter(o=>o.ul&&!/^\.+$/.test(o.t)).sort((a,b)=>b.x-a.x)[0];
+ const idOp=nameOp&&ops.filter(o=>!o.ul&&o.y<nameOp.y&&nameOp.y-o.y<16&&o.x>300).sort((a,b)=>b.x-a.x)[0];
+ return{kelas,nameOp,idOp,s}}
+function fontW(pg,key){let n=pg.node,r=null;
+ while(n&&!r){r=n.lookupMaybe(PDFName.of('Resources'),PDFDict);n=n.lookupMaybe(PDFName.of('Parent'),PDFDict)}
+ const f=r.lookup(PDFName.of('Font'),PDFDict).lookup(PDFName.of(key),PDFDict);
+ const first=f.lookup(PDFName.of('FirstChar'),PDFNumber).asNumber(),a=f.lookup(PDFName.of('Widths'),PDFArray);
+ const w=Array.from({length:a.size()},(_,i)=>a.lookup(i,PDFNumber).asNumber());
+ return(t,z)=>{let u=0;for(const ch of t){const v=w[ch.charCodeAt(0)-first];u+=v==null?540:v}return u*z/1000}}
+const RIGHT=552.76;
+function rewrite(pg,inf,tg,fit){
+ const n=inf.nameOp,d=inf.idOp,c=n.x+n.ul.w/2,max=2*(RIGHT-c);
+ const wn=fontW(pg,n.f),wd=fontW(pg,d.f);
+ const fitSize=(wf,t,z)=>{let w=wf(t,z);if(fit&&w>max){z=Math.max(7,z*max/w);w=wf(t,z)}return[z,w]};
+ const nt=clean(tg.n),it=clean(idText(tg.k,tg.d));
+ const[nz,nw]=fitSize(wn,nt,n.z),[iz,iw]=fitSize(wd,it,d.z);
+ const nx=(c-nw/2).toFixed(2),ix=(c-iw/2).toFixed(2);
+ const tf=(f,z,o)=>z===o.z?'':`/${f} ${z.toFixed(2)} Tf `;
+ const nStr=`q 0 g BT ${tf(n.f,nz,n)}${nx} ${n.y} Td (${esc(nt)}) Tj ET ${nx} ${n.ul.y} ${nw.toFixed(2)} ${n.ul.h} re f Q`;
+ const iStr=`q 0 g BT ${tf(d.f,iz,d)}${ix} ${d.y} Td (${esc(it)}) Tj ET Q`;
+ let s=inf.s;
+ for(const[o,str]of[[d,iStr],[n,nStr]].sort((a,b)=>b[0].i-a[0].i))s=s.slice(0,o.i)+str+s.slice(o.e);
+ return{s,shrunk:(nz<n.z||iz<d.z)?Math.min(nz,iz):0}}
+
+/* ---------- UI ---------- */
+function fillSel(sel,first){
+ sel.append(new Option(first,''));
+ [['PNS (NIP)',t=>t.k==='NIP'],['PPPK',t=>t.k==='NI PPPK'],['Honor (NUPTK)',t=>t.k==='NUPTK'],['Tanpa NIP/NUPTK',t=>!t.k]].forEach(([l,f])=>{
+  const g=document.createElement('optgroup');g.label=l;
+  T.forEach((t,i)=>{if(f(t))g.append(new Option(t.n+(t.d?' — '+t.k+' '+t.d:' — (tanpa nomor)'),i))});sel.append(g)});
+ sel.append(new Option('Input manual…','m'))}
+function tgt(g){const v=g.sel.value;if(v==='')return null;
+ if(v==='m'){const n=g.mn.value.trim();return n?{n,k:g.mk.value,d:g.md.value.replace(/\D/g,'')}:null}
+ return T[+v]}
+function upd(g){g.man.hidden=g.sel.value!=='m';const t=tgt(g);g.pv.replaceChildren(t?sig(t.n,idText(t.k,t.d)):sig(null))}
+function updAll(){groups.forEach(upd)}
+function render(){
+ const rows=$('rows');rows.replaceChildren();
+ groups.forEach(g=>{
+  const r=el('div','row');
+  const kc=el('div','kc');kc.append(el('b',null,'Kelas '+g.k),el('span',null,g.n+' halaman'));
+  const cur=el('div');cur.append(el('div','cap','Saat ini'),sig(g.cur,g.id));
+  const pk=el('div');const l=el('label',null,'Wali kelas baru');const sel=el('select');l.htmlFor=sel.id='sel'+g.k.replace(/\W/g,'_');
+  fillSel(sel,'— tidak diubah —');
+  g.sel=sel;g.man=el('div','man');
+  g.mn=el('input');g.mn.type='text';g.mn.placeholder='Nama dan gelar, mis. Andi, S.Pd';g.mn.className='w2';g.mn.setAttribute('aria-label','Nama dan gelar');
+  g.mk=el('select');[['NIP','NIP'],['NI PPPK','NI PPPK'],['NUPTK','NUPTK'],['','Tanpa nomor']].forEach(([v,t])=>g.mk.append(new Option(t,v)));g.mk.setAttribute('aria-label','Jenis nomor');
+  g.md=el('input');g.md.type='text';g.md.inputMode='numeric';g.md.placeholder='Nomor';g.md.setAttribute('aria-label','Nomor');
+  g.man.append(g.mn,g.mk,g.md);
+  g.pv=el('div');const nw=el('div','cap','Sesudah');nw.style.marginTop='10px';
+  pk.append(l,sel,g.man,nw,g.pv);
+  [sel,g.mn,g.mk,g.md].forEach(x=>x.addEventListener('input',()=>upd(g)));
+  r.append(kc,cur,pk);rows.append(r);upd(g)})}
+async function loadFile(f){
+ if(!f)return;out=null;$('s3').hidden=true;msg('Membaca PDF…');
+ try{bytes=new Uint8Array(await f.arrayBuffer());fname=f.name.replace(/\.pdf$/i,'');
+  const d=await PDFDocument.load(bytes,{updateMetadata:false,ignoreEncryption:true}),m=new Map();let miss=0,tot=0;
+  d.getPages().forEach(pg=>{tot++;const i=inspect(getS(pg));if(!i.nameOp||!i.idOp){miss++;return}
+   if(!m.has(i.kelas))m.set(i.kelas,{k:i.kelas,n:0,cur:i.nameOp.t,id:i.idOp.t});m.get(i.kelas).n++});
+  groups=[...m.values()].sort((a,b)=>a.k.localeCompare(b.k,'id',{numeric:true}));
+  if(!groups.length){$('s2').hidden=true;return msg('Blok tanda tangan wali kelas tidak ditemukan. Pastikan ini PDF rapor dari aplikasi yang sama.','err')}
+  $('info').replaceChildren();
+  [['Nama file',f.name],['Halaman',tot],['Kelas',groups.map(g=>g.k).join(', ')]].forEach(([a,b])=>{const s=el('span');s.append(a+': ',el('b',null,b));$('info').append(s)});
+  $('allSel').replaceChildren();fillSel($('allSel'),'— pilih guru —');
+  render();$('s2').hidden=false;
+  msg(miss?miss+' halaman dilewati karena blok tanda tangan tidak ditemukan.':'PDF siap diproses.',miss?'wn':'ok')
+ }catch(e){$('s2').hidden=true;msg('PDF tidak bisa dibaca: '+e.message,'err')}}
+$('file').addEventListener('change',e=>loadFile(e.target.files[0]));
+const dz=$('drop');
+['dragenter','dragover'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+$('allSel').addEventListener('input',e=>{const v=e.target.value;if(v==='')return;groups.forEach(g=>{g.sel.value=v});updAll()});
+$('ppk').addEventListener('input',updAll);
+
+$('go').addEventListener('click',async()=>{
+ const b=$('go');b.disabled=true;msg('Memproses…');
+ try{
+  const d=await PDFDocument.load(bytes,{updateMetadata:false,ignoreEncryption:true}),ctx=d.context,fit=$('fit').checked;
+  const done=new Map();let changed=0,skipped=0;
+  for(const pg of d.getPages()){
+   const inf=inspect(getS(pg)),g=groups.find(x=>x.k===inf.kelas),tg=g&&tgt(g);
+   if(!tg||!inf.nameOp||!inf.idOp){skipped++;continue}
+   const r=rewrite(pg,inf,tg,fit);
+   pg.node.set(PDFName.of('Contents'),ctx.register(ctx.flateStream(s2bin(r.s))));
+   changed++;const o=done.get(g.k)||{g,tg,n:0,shrunk:0};o.n++;o.shrunk=o.shrunk||r.shrunk;done.set(g.k,o)}
+  if(!changed){msg('Belum ada guru yang dipilih. Pilih wali kelas baru untuk minimal satu kelas.','wn');return}
+  out=await d.save({useObjectStreams:false});
+  const box=$('res');box.replaceChildren();
+  done.forEach(o=>{const r=el('div','res');const k=el('div','kc');k.append(el('b',null,'Kelas '+o.g.k),el('span',null,o.n+' halaman'));
+   const a=el('div');a.append(el('div','cap','Sebelum'),sig(o.g.cur,o.g.id));
+   const c=el('div');c.append(el('div','cap','Sesudah'),sig(o.tg.n,idText(o.tg.k,o.tg.d)));
+   r.append(k,a,c);if(o.shrunk)r.append(el('div','note','Nama panjang: font dikecilkan ke '+o.shrunk.toFixed(1)+' pt agar tidak melewati batas kanan halaman.'));box.append(r)});
+  $('s3').hidden=false;$('s3').scrollIntoView({behavior:'smooth',block:'start'});
+  msg(changed+' halaman diperbarui'+(skipped?', '+skipped+' dilewati (kelas belum dipilih)':'')+'.',skipped?'wn':'ok')
+ }catch(e){msg('Gagal memproses: '+e.message,'err')}finally{b.disabled=false}});
+
+$('dl').addEventListener('click',async()=>{
+ if(!out)return;const name=fname+'_wali-kelas-baru.pdf';
+ try{
+  const dn=window.claude&&await claude.use('downloads');
+  if(dn){await dn.save({filename:name,data:new Blob([out],{type:'application/pdf'})});msg('File dikirim ke unduhan.','ok')}
+  else{const a=el('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/pdf'}));a.download=name;document.body.append(a);a.click();a.remove();msg('File diunduh.','ok')}
+ }catch(e){msg(e&&e.code==='declined'?'Unduhan dibatalkan.':'Unduhan gagal: '+((e&&e.message)||e),'err')}});
+$('pr').addEventListener('click',()=>{
+ if(!out)return;const w=window.open(URL.createObjectURL(new Blob([out],{type:'application/pdf'})),'_blank');
+ msg(w?'PDF dibuka di tab baru. Tekan Ctrl+P untuk mencetak.':'Browser memblokir tab baru. Unduh PDF lalu cetak dari file.',w?'ok':'wn')});
+</script>
+</body>
+</html>
