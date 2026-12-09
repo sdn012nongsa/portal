@@ -139,6 +139,18 @@ footer{padding:36px 0 40px;text-align:center;font-size:.85rem;font-weight:600}
 .ra-link.off{opacity:.6;cursor:not-allowed}
 .ra-link.off:hover{transform:none;box-shadow:4px 4px 0 var(--shadow)}
 
+/* ===== BANTUAN AKSES APLIKASI (troubleshooting) ===== */
+.help{margin:28px 0 0;border:3px dashed var(--line);border-radius:26px;background:var(--panel);color:var(--ptext)}
+.help summary{font-size:1.2rem}
+.help-body{padding:0 24px 22px}
+.help-body p{margin:0 0 10px;font-size:.92rem}
+.help-body ol{margin:0 0 12px;padding-left:22px;font-size:.92rem;font-weight:600}
+.help-body li{margin:0 0 8px}
+.help-body .help-code{display:inline-block;padding:2px 8px;border:2px solid var(--line);border-radius:10px;font-size:.8rem;font-weight:700;background:var(--bg)}
+.help-sub{margin:14px 0 6px;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--pmut);font-weight:800}
+.help-warn{margin:6px 0 14px;font-size:.84rem;font-weight:600;color:var(--pmut);background:transparent}
+.help-warn b{font-weight:700}
+
 @keyframes float{50%{transform:translateY(-9px)}}
 @keyframes blink{50%{opacity:.25}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
@@ -219,6 +231,44 @@ footer{padding:36px 0 40px;text-align:center;font-size:.85rem;font-weight:600}
           <dt>Email</dt><dd><a href="mailto:sdn012nongsanew@gmail.com">sdn012nongsanew@gmail.com</a></dd></dl></div>
       </div>
     </details>
+
+    <!-- Bantuan dan FAQ, dikelompokkan per kategori. Ubah teks di sini bila ada perubahan layanan. -->
+    <details class="help" id="bantuan">
+      <summary>Bantuan &amp; pertanyaan umum</summary>
+      <div class="help-body">
+
+        <p class="help-sub">Tidak bisa membuka aplikasi</p>
+        <p>Jika muncul tulisan <i>Sorry, unable to open the file at present</i>, ikuti langkah berikut:</p>
+        <ol>
+          <li>Buka aplikasi dari kartu menu di halaman ini, bukan dari bookmark.</li>
+          <li>Keluar dari akun Google yang tidak dipakai untuk aplikasi sekolah.</li>
+          <li>Ketik <b>chrome://settings/siteData</b> di bar alamat, cari <i>google</i>, lalu hapus datanya. Anda akan keluar dari akun Google di browser ini.</li>
+          <li>Buka lewat jendela Incognito. Di komputer tekan <b>Ctrl + Shift + N</b>. Di HP, pilih menu ⋮ lalu <i>Tab samaran</i>.</li>
+          <li>Coba di HP atau browser lain.</li>
+        </ol>
+        <p class="help-warn"><b>Masih gagal?</b> Hubungi admin sekolah.</p>
+
+        <p class="help-sub">Buku induk</p>
+        <p><b>Kenapa buku induk pakai password?</b><br><i>Untuk menjaga keamanan data siswa. Minta password kepada admin sekolah.</i></p>
+        <p><b>Lupa password?</b><br><i>Minta admin sekolah untuk mereset password.</i></p>
+
+        <p class="help-sub">Rapor tengah semester</p>
+        <p><b>Untuk apa menu ini?</b><br><i>Untuk melihat leger dan hasil rapor tengah semester.</i></p>
+
+        <p class="help-sub">Rapor akhir semester</p>
+        <p><b>Apakah rapor akhir semester sudah bisa dibuka?</b><br><i>Sudah. Pilih salah satu tautan di menu ini.</i></p>
+        <p><b>Tautan utama tidak bisa dibuka?</b><br><i>Coba tautan alternatif lainnya.</i></p>
+
+        <p class="help-sub">Wali kelas</p>
+        <p><b>Wali kelas tidak bisa mengisi rapor?</b><br><i>Gunakan alat Ganti wali kelas di rapor pada menu Rapor akhir semester. Alat ini mengganti nama wali kelas di PDF rapor.</i></p>
+
+        <p class="help-sub">Jam layanan</p>
+        <p><b>Jam berapa aplikasi rapor akhir semester bisa dibuka?</b><br><i>Buka 24 jam, kecuali selama pemeliharaan. Selama ujian berlangsung, buka pukul 08.00–15.00 untuk keperluan pengembangan dan perbaikan.</i></p>
+
+      </div>
+    </details>
+
+
   </main>
 
   <footer>Khusus internal SDN 012 Nongsa</footer>
@@ -288,7 +338,7 @@ footer{padding:36px 0 40px;text-align:center;font-size:.85rem;font-weight:600}
     </div>
     <div class="ra-body">
       <p class="ra-sub">Tautan e-Rapor</p>
-      <p class="ra-note">Pilih salah satu tautan. Jika satu tautan tidak bisa dibuka, coba tautan alternatif lainnya.</p>
+      <p class="ra-note">Layanan dibuka 24 jam, kecuali saat pemeliharaan. Jika satu tautan tidak bisa dibuka, coba tautan alternatif lainnya.</p>
       <div class="ra-list" id="raList"></div>
       <p class="ra-sub">Alat bantu rapor</p>
       <div class="ra-list" id="raAlat"></div>
@@ -300,17 +350,17 @@ footer{padding:36px 0 40px;text-align:center;font-size:.85rem;font-weight:600}
 <script>
 /* Ubah menu di sini. url kosong = belum tersedia. */
 var MENU = [
-  {icon:"📚", name:"Buku induk online", desc:"Lihat dan kelola data induk siswa.",
+  {icon:"📚", name:"Buku induk online", desc:"Data induk siswa. Dilindungi password.",
    url:"https://script.google.com/macros/s/AKfycbxzaLOsvKZibeN_uLwXu5yOOabT9_14W5VdeoQIyppe3_2xpHEwFfZGnjcgXye950-o/exec?app=induk"},
-  {icon:"✉️", name:"Surat menyurat", desc:"Surat masuk dan surat keluar.", url:""},
-  {icon:"🗂️", name:"Administrasi", desc:"Berkas dan dokumen sekolah.", url:""},
-  {icon:"🔢", name:"Update nomor surat", desc:"Catat nomor terbaru agar tidak ganda.", url:"https://docs.google.com/spreadsheets/d/e/2PACX-1vQUfuFLsTG-RzItw9au4wh3eFBGgZS1bkiJ_ioJx_Hrwx6n7S3M95F4e3qIc7JAHNV7VDxa_hL6NFIF/pubhtml?gid=1031648250&single=true"},
-  {icon:"📝", name:"Pengajuan pembuatan surat", desc:"Isi formulir untuk meminta surat dibuatkan.", url:""},
-  {icon:"🔁", name:"Pengajuan mutasi siswa", desc:"Ajukan mutasi masuk atau keluar.", url:"https://docs.google.com/forms/d/1k-ho8hmrKNNx5XZfxTjWiZB6nhPeuLqp1r1QnFpGDhg/viewform"},
-  {icon:"🧾", name:"Rapor tengah semester", desc:"Nilai dan rapor tengah semester siswa.", url:"https://script.google.com/macros/s/AKfycbxzaLOsvKZibeN_uLwXu5yOOabT9_14W5VdeoQIyppe3_2xpHEwFfZGnjcgXye950-o/exec"},
-  {icon:"📘", name:"Rapor akhir semester", desc:"Tautan e-Rapor akhir semester dan alat bantu rapor.", action:"raporakhir"},
+  {icon:"📘", name:"Rapor akhir semester", desc:"Rapor akhir semester dan alat bantu rapor.", action:"raporakhir"},
+  {icon:"🧾", name:"Rapor tengah semester", desc:"Lihat leger dan hasil rapor tengah semester.", url:"https://script.google.com/macros/s/AKfycbxzaLOsvKZibeN_uLwXu5yOOabT9_14W5VdeoQIyppe3_2xpHEwFfZGnjcgXye950-o/exec"},
   {icon:"👩‍🏫", name:"Profil guru dan tendik", desc:"Struktur organisasi serta data pendidik dan tenaga kependidikan.", action:"guru"},
   {icon:"📅", name:"Kalender pendidikan", desc:"Jadwal libur, asesmen, dan hari penting tahun ajaran 2026/2027.", action:"kalender"},
+  {icon:"🔢", name:"Update nomor surat", desc:"Catat nomor terbaru agar tidak ganda.", url:"https://docs.google.com/spreadsheets/d/e/2PACX-1vQUfuFLsTG-RzItw9au4wh3eFBGgZS1bkiJ_ioJx_Hrwx6n7S3M95F4e3qIc7JAHNV7VDxa_hL6NFIF/pubhtml?gid=1031648250&single=true"},
+  {icon:"🔁", name:"Pengajuan mutasi siswa", desc:"Ajukan mutasi masuk atau keluar.", url:"https://docs.google.com/forms/d/1k-ho8hmrKNNx5XZfxTjWiZB6nhPeuLqp1r1QnFpGDhg/viewform"},
+  {icon:"✉️", name:"Surat menyurat", desc:"Surat masuk dan surat keluar.", url:""},
+  {icon:"🗂️", name:"Administrasi", desc:"Berkas dan dokumen sekolah.", url:""},
+  {icon:"📝", name:"Pengajuan pembuatan surat", desc:"Isi formulir untuk meminta surat dibuatkan.", url:""},
 ];
 
 var grid=document.getElementById("grid"), toast=document.getElementById("toast"), t;
@@ -541,7 +591,7 @@ var RAPOR_AKHIR = [
 
 /* Alat bantu rapor. url "ganti-wali-kelas.html" = berkas aplikasi di folder yang sama dengan index.html. */
 var RAPOR_ALAT = [
-  {name:"Ganti wali kelas di rapor", desc:"Ganti nama wali kelas beserta NIP/NUPTK di PDF rapor.", url:"ganti-wali-kelas.html"}
+  {name:"Ganti wali kelas di rapor", desc:"Ubah nama wali kelas di PDF rapor, untuk wali kelas yang tidak bisa mengisi rapor.", url:"ganti-wali-kelas.html"}
 ];
 
 var raOverlay=document.getElementById("raOverlay"), raList=document.getElementById("raList");
